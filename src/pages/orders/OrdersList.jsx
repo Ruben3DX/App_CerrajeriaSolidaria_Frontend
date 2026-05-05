@@ -413,7 +413,7 @@ function OrdersList() {
       }
 
       // Make authenticated request to download the PDF
-      const response = await fetch(`http://localhost:8000/api/albaranes/${orderId}/download`, {
+      const response = await fetch(`${window.location.origin}/api/albaranes/${orderId}/download`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`,
