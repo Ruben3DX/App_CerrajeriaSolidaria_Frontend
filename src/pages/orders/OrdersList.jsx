@@ -764,31 +764,41 @@ function OrdersList() {
                        <div className="flex flex-col gap-1">
                          <div className="text-error-content text-sm text-center">Manca posar data</div>
                          <div className="flex flex-col gap-1 items-center">
-                           <input
-                             type="date"
-                             className="input input-bordered input-sm w-full max-w-28 date-input"
-                             onChange={(e) => {
-                               const dateValue = e.target.value
-                               const row = e.target.closest('tr')
-                               const timeSelect = row?.querySelector('.time-select')
-                               const timeValue = timeSelect?.value
-                               if (dateValue && timeValue) {
-                                 handleInstallationDateChange(order.id, `${dateValue}T${timeValue}`)
-                               }
-                             }}
-                           />
-                           <select
-                             className="select select-bordered select-sm w-full max-w-28 time-select"
-                             onChange={(e) => {
-                               const timeValue = e.target.value
-                               const row = e.target.closest('tr')
-                               const dateInput = row?.querySelector('.date-input')
-                               const dateValue = dateInput?.value
-                               if (dateValue && timeValue) {
-                                 handleInstallationDateChange(order.id, `${dateValue}T${timeValue}`)
-                               }
-                             }}
-                           >
+<input
+                              type="date"
+                              className="input input-bordered input-sm w-full max-w-28 date-input"
+                              onChange={(e) => {
+                                const dateValue = e.target.value
+                                const row = e.target.closest('tr')
+                                const timeSelect = row?.querySelector('.time-select')
+                                const timeValue = timeSelect?.value
+                                if (dateValue && timeValue) {
+                                  const now = new Date()
+                                  const tzOffset = now.getTimezoneOffset()
+                                  const tzSign = tzOffset < 0 ? '+' : '-'
+                                  const tzHours = String(Math.abs(Math.floor(tzOffset / 60))).padStart(2, '0')
+                                  const tzMins = String(Math.abs(tzOffset % 60)).padStart(2, '0')
+                                  handleInstallationDateChange(order.id, `${dateValue}T${timeValue}:00${tzSign}${tzHours}:${tzMins}`)
+                                }
+                              }}
+                            />
+                            <select
+                              className="select select-bordered select-sm w-full max-w-28 time-select"
+                              onChange={(e) => {
+                                const timeValue = e.target.value
+                                const row = e.target.closest('tr')
+                                const dateInput = row?.querySelector('.date-input')
+                                const dateValue = dateInput?.value
+                                if (dateValue && timeValue) {
+                                  const now = new Date()
+                                  const tzOffset = now.getTimezoneOffset()
+                                  const tzSign = tzOffset < 0 ? '+' : '-'
+                                  const tzHours = String(Math.abs(Math.floor(tzOffset / 60))).padStart(2, '0')
+                                  const tzMins = String(Math.abs(tzOffset % 60)).padStart(2, '0')
+                                  handleInstallationDateChange(order.id, `${dateValue}T${timeValue}:00${tzSign}${tzHours}:${tzMins}`)
+                                }
+                              }}
+                            >
                              <option value="">Hora</option>
                              {Array.from({ length: 24 }, (_, h) =>
                                ['00', '15', '30', '45'].map(m => (

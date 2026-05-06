@@ -101,6 +101,16 @@ function OrderShow() {
     })
   }
 
+  const formatDateTime = (dateString) => {
+    return new Date(dateString).toLocaleString('es-ES', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    })
+  }
+
   if (loading) {
     return (
       <LoadingAnimation heightClass="h-[calc(100vh-260px)]" />
@@ -181,9 +191,9 @@ function OrderShow() {
             <div className="space-y-1 text-sm">
               <p><span className="font-medium">ID:</span> {albaranNumber}</p>
               <p><span className="font-medium">Data Albarà:</span> {formatDate(order.created_at)}</p>
-              {order.installation_scheduled_at && (
-                 <p><span className="font-medium">Data d'Instal·lació:</span> {formatDate(order.installation_scheduled_at)}</p>
-               )}
+{order.installation_scheduled_at && (
+                  <p><span className="font-medium">Data d'Instal·lació:</span> {formatDateTime(order.installation_scheduled_at)}</p>
+                )}
                {order.shipped_at && (
                  <p><span className="font-medium">Data d'Enviament:</span> {formatDate(order.shipped_at)}</p>
                )}
@@ -219,13 +229,13 @@ function OrderShow() {
               <p><span className="font-medium">Codi postal:</span> {order.customer_zip_code || order.user?.shipping_zip_code || ''}</p>
               <p><span className="font-medium">Província:</span> {order.customer_province || order.user?.shipping_province || ''}</p>
               <p><span className="font-medium">País:</span> {order.customer_country || order.user?.shipping_country || ''}</p>
+              <p><span className="font-medium">Adreça d'Enviament:</span> {[order.shipping_address, order.shipping_zip_code, order.shipping_province, order.shipping_country].filter(Boolean).join(', ')}</p>
               {order.billing_address && (
                 <p><span className="font-medium">Adreça de Facturació:</span> {billingAddress}</p>
               )}
               {isInstallation && order.installation_address && (
-                <p><span className="font-medium">Adreça d'Instal·lació:</span> {installationAddress}</p>
+                <p><span className="font-medium">Adreça d'Instal·lació:</span> {[order.installation_address, order.installation_zip_code, order.installation_province, order.installation_country].filter(Boolean).join(', ')}</p>
               )}
-               <p><span className="font-medium">Adreça d'Enviament:</span> {shippingAddress}</p>
             </div>
           </div>
         </div>
