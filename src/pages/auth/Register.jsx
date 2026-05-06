@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { HiOutlineCheckCircle, HiOutlineEye, HiOutlineEyeSlash } from 'react-icons/hi2'
+import { HiArrowLeft, HiOutlineCheckCircle, HiOutlineEye, HiOutlineEyeSlash } from 'react-icons/hi2'
 import { register } from '../../api/auth_api'
 import { mergeGuestCart } from '../../api/orders_api'
 import { clearLocalCart, getLocalCartMergeItems } from '../../utils/localCart'
@@ -91,6 +91,10 @@ function Register() {
 
   return (
     <main className="auth-page auth-page--register" aria-labelledby="register-title">
+      <Link to="/" className="auth-page__logo" aria-label="Tornar a la pàgina d'inici">
+        <HiArrowLeft className="size-5" aria-hidden="true" />
+        <p>Tornar a l'inici</p>
+      </Link>
       <form onSubmit={handleSubmit} className="auth-card auth-card--register" aria-label="Formulari de registre" aria-describedby={error ? "register-error" : "register-description"}>
         <header className="auth-card__header">
           <h1 id="register-title" className="auth-card__title">Crea el teu compte</h1>

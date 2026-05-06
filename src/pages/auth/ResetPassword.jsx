@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { useSearchParams, useNavigate } from 'react-router-dom'
+import { useSearchParams, useNavigate, Link } from 'react-router-dom'
+import { HiArrowLeft } from 'react-icons/hi2'
 import { resetPassword } from '../../api/password_api'
 
 function ResetPassword() {
@@ -57,11 +58,15 @@ function ResetPassword() {
 
   if (!token || !email) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
+      <div className="flex flex-col items-center justify-center min-h-screen">
+        <Link to="/" className="link link-hover text-primary mb-4 flex items-center gap-2" aria-label="Tornar a la pàgina d'inici">
+          <HiArrowLeft className="size-5" aria-hidden="true" />
+          <p>Tornar a l'inici</p>
+        </Link>
         <div className="card w-96 bg-base-100 shadow-xl p-6">
           <p className="text-red-500 text-center">{error}</p>
-          <button 
-            className="btn btn-primary mt-4" 
+          <button
+            className="btn btn-primary mt-4"
             onClick={() => navigate('/')}
           >
             Tornar a l'inici
@@ -72,7 +77,11 @@ function ResetPassword() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen">
+    <div className="flex flex-col items-center justify-center min-h-screen">
+      <Link to="/" className="link link-hover text-primary mb-4 flex items-center gap-2" aria-label="Tornar a la pàgina d'inici">
+        <HiArrowLeft className="size-5" aria-hidden="true" />
+        <p>Tornar a l'inici</p>
+      </Link>
       <form onSubmit={handleSubmit} className="card w-96 bg-base-100 shadow-xl p-6">
         <h2 className="text-2xl font-bold text-center mb-4">Restablir contrasenya</h2>
         

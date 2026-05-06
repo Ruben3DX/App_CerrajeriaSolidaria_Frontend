@@ -16,16 +16,24 @@
 }
 
 .auth-page__logo {
-  color: var(--color-base-content);
-  font-size: 1.45rem;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
   letter-spacing: 0;
 
+  p {
+    margin: 0;
+  }
+
   &:hover,
   &:focus-visible {
-    color: var(--color-primary);
+    text-decoration: underline;
+    outline: 0;
   }
 }
 

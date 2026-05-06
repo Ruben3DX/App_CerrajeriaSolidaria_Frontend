@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
+import { HiArrowLeft } from 'react-icons/hi2'
 import { resendVerificationEmail } from '../../api/auth_api'
 
 function ResendVerification() {
@@ -28,7 +29,11 @@ function ResendVerification() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen">
+    <div className="flex flex-col items-center justify-center min-h-screen">
+      <Link to="/" className="link link-hover text-primary mb-4 flex items-center gap-2" aria-label="Tornar a la pàgina d'inici">
+        <HiArrowLeft className="size-5" aria-hidden="true" />
+        <p>Tornar a l'inici</p>
+      </Link>
       <div className="card w-96 bg-base-100 shadow-xl p-6">
         <h2 className="text-2xl font-bold text-center mb-4">Reenviar correu de verificació</h2>
         

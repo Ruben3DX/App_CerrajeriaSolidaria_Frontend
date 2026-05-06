@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { HiOutlineEnvelope, HiOutlineEye, HiOutlineEyeSlash, HiOutlineLockClosed } from 'react-icons/hi2'
+import { HiArrowLeft, HiOutlineEnvelope, HiOutlineEye, HiOutlineEyeSlash, HiOutlineLockClosed } from 'react-icons/hi2'
 import { useAuth } from '../../context/AuthContext'
 import './SignIn.scss'
 
@@ -32,6 +32,10 @@ function SignIn() {
 
   return (
     <main className="auth-page" aria-labelledby="signin-title">
+      <Link to="/" className="auth-page__logo" aria-label="Tornar a la pàgina d'inici">
+        <HiArrowLeft className="size-5" aria-hidden="true" />
+        <p>Tornar a l'inici</p>
+      </Link>
       <form onSubmit={handleSubmit} className="auth-card" aria-label="Formulari d'inici de sessió" aria-describedby={error ? "signin-error" : "signin-description"}>
         <header className="auth-card__header">
           <h1 id="signin-title" className="auth-card__title">Benvingut de nou</h1>
