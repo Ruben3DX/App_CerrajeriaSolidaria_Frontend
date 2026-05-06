@@ -92,6 +92,7 @@ export default function SideBarDashboard({ userRole }) {
         <li key={link.to}>
           <Link
             to={link.to}
+            onClick={() => { document.getElementById('drawer').checked = false }}
             className={`${isActive(link.to) ? 'bg-primary text-primary-content' : 'hover:bg-orange-100 dark:hover:bg-amber-600/30'} active:bg-base-300 active:text-base-content py-2`}
           >
             {React.cloneElement(link.icon, { className: link.icon.props.className.replace('text-white dark:text-black', isActive(link.to) ? 'text-primary-content' : 'text-white dark:text-black') })}
@@ -110,6 +111,7 @@ export default function SideBarDashboard({ userRole }) {
                 <li key={link.to}>
                   <Link
                     to={link.to}
+                    onClick={() => { document.getElementById('drawer').checked = false }}
                     className={`${isActive(link.to) ? 'bg-primary text-primary-content' : 'hover:bg-orange-100 dark:hover:bg-amber-600/30'} active:bg-base-300 active:text-base-content py-2`}
                   >
                     {React.cloneElement(link.icon, { className: link.icon.props.className.replace('text-white dark:text-black', isActive(link.to) ? 'text-primary-content' : 'text-white dark:text-black') })}
@@ -126,6 +128,7 @@ export default function SideBarDashboard({ userRole }) {
       <li className="mt-auto">
         <Link
           to="/"
+          onClick={() => { document.getElementById('drawer').checked = false }}
           className="btn btn-primary btn-outline py-2"
         >
           <HiOutlineHome className="size-6" aria-hidden="true" />
