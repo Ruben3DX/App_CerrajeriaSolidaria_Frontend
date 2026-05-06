@@ -153,23 +153,11 @@ function OrderShow() {
 
     const displayStatus = getEffectiveOrderStatus(order)
     const isInstallation = isInstallationOrder(order)
-    const shippingAddress = formatOrderAddress(
-      order.shipping_address,
-      order.shipping_zip_code,
-      order.shipping_province,
-      order.shipping_country
-    )
     const billingAddress = formatOrderAddress(
       order.billing_address,
       order.billing_zip_code,
       order.billing_province,
       order.billing_country
-    )
-    const installationAddress = formatOrderAddress(
-      order.installation_address,
-      order.installation_zip_code,
-      order.installation_province,
-      order.installation_country
     )
 
   return (
