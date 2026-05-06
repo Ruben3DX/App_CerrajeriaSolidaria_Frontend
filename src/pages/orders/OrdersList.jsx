@@ -162,10 +162,19 @@ function OrdersList() {
   const [filters, setFilters] = useState({
     type: 'all',
     missingSend: false,
-    missingDate: false
+    missingDate: false,
+    installationPending: false
   })
+  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear().toString())
 
   const isAdmin = user?.role === 'admin'
+
+  const availableYears = useMemo(() => {
+    const years = [...new Set(orders.map(order =>
+      new Date(order.created_at).getFullYear()
+    ))].sort((a, b) => b - a)
+    return years
+  }, [orders])
 
   const handleFilterChange = (newFilters) => {
     console.log('Filter change:', newFilters)
@@ -500,9 +509,20 @@ function OrdersList() {
         if (order.installation_scheduled_at) return false
       }
 
+      if (filters.installationPending) {
+        if (order.status !== 'installation_confirmed') return false
+      }
+
       return true
     })
   }, [ordersSorted, filters, isAdmin])
+
+  const ordersByYear = useMemo(() => {
+    if (selectedYear === 'all') return filteredByStatus
+    return filteredByStatus.filter(order =>
+      new Date(order.created_at).getFullYear() === parseInt(selectedYear)
+    )
+  }, [filteredByStatus, selectedYear])
 
   if (loading) {
     return (
@@ -635,7 +655,7 @@ function OrdersList() {
       )}
 
       <SearchBarTableSimple
-        data={filteredByStatus}
+        data={ordersByYear}
         searchFields={isAdmin ? ['albaran_number', 'id', 'customer_name', 'customer_last_name_one', 'customer_last_name_second', 'user.name', 'user.last_name_one', 'user.last_name_second', 'created_at', 'shipped_at', 'payment_method', 'status'] : ['albaran_number', 'id', 'customer_name', 'customer_last_name_one', 'customer_last_name_second', 'created_at', 'shipped_at', 'payment_method', 'status']}
         placeholder='Buscar comanda...'
         inputClassName='flex flex-col md:flex-row gap-4 w-full mb-5 input'
@@ -648,7 +668,17 @@ function OrdersList() {
             >
               <option value="all">Totes les comandes</option>
               <option value="orders">Comandes Online</option>
-              <option value="installations">Instal·lacions</option>
+<option value="installations">Instal·lacions</option>
+            </select>
+            <select
+              className="select select-bordered select-sm"
+              value={selectedYear}
+              onChange={(e) => setSelectedYear(e.target.value)}
+            >
+              <option value="all">Tots els anys</option>
+              {availableYears.map(year => (
+                <option key={year} value={year}>{year}</option>
+              ))}
             </select>
             <label className="flex items-center gap-2 cursor-pointer">
               <input
@@ -667,6 +697,15 @@ function OrdersList() {
                 onChange={(e) => handleFilterChange({ missingDate: e.target.checked })}
               />
               <span className="text-sm">Manca posar data a la instal·lació</span>
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                className="checkbox checkbox-sm"
+                checked={filters.installationPending}
+                onChange={(e) => handleFilterChange({ installationPending: e.target.checked })}
+              />
+              <span className="text-sm">Instal·lacions confirmades</span>
             </label>
           </div>
         ) : null}

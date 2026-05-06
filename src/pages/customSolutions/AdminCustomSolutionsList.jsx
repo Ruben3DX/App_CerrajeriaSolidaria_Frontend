@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { HiTrash, HiEye } from 'react-icons/hi2'
 import { forceDeleteCustomSolution, getCustomSolutions, updateCustomSolution } from '../../api/customSolutions_api'
@@ -31,6 +31,21 @@ export default function AdminCustomSolutionsList() {
   const [loading, setLoading] = useState(true)
   const [notification, setNotification] = useState(null)
   const [updatingStatusId, setUpdatingStatusId] = useState(null)
+  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear().toString())
+
+  const availableYears = useMemo(() => {
+    const years = [...new Set((customSolutions || []).map(solution =>
+      new Date(solution.created_at).getFullYear()
+    ))].sort((a, b) => b - a)
+    return years
+  }, [customSolutions])
+
+  const customSolutionsByYear = useMemo(() => {
+    if (selectedYear === 'all') return customSolutions
+    return customSolutions.filter(solution =>
+      new Date(solution.created_at).getFullYear() === parseInt(selectedYear)
+    )
+  }, [customSolutions, selectedYear])
 
   const loadCustomSolutions = async () => {
     try {
@@ -98,10 +113,24 @@ export default function AdminCustomSolutionsList() {
           </div>
 
           <SearchBarTableSimple
-            data={customSolutions}
+            data={customSolutionsByYear}
             searchFields={['id', 'email', 'phone', 'description', 'created_at', 'updated_at']}
             placeholder='Buscar solució personalitzada...'
             inputClassName='flex flex-col md:flex-row gap-4 w-full mb-5 input'
+            extraFilters={
+              <div className="flex flex-wrap gap-4 mt-2 mb-4">
+                <select
+                  className="select select-bordered select-sm"
+                  value={selectedYear}
+                  onChange={(e) => setSelectedYear(e.target.value)}
+                >
+                  <option value="all">Tots els anys</option>
+                  {availableYears.map(year => (
+                    <option key={year} value={year}>{year}</option>
+                  ))}
+                </select>
+              </div>
+            }
           >
             {(filteredSolutions) => (
               <>
