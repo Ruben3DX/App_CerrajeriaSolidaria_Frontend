@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { HiOutlineShoppingCart, HiOutlineUserCircle, HiOutlineBars3, HiOutlineMagnifyingGlass, HiXMark, HiOutlineHome, HiOutlineCube, HiOutlineShoppingBag, HiOutlineTag, HiOutlineWrenchScrewdriver, HiOutlineQuestionMarkCircle } from "react-icons/hi2";
 import SearchBar from '../SearchBar'
@@ -13,6 +13,7 @@ import { getLocalCartItems } from '../../utils/localCart'
 
 export default function TopBarShop() {
   const { user, logout } = useAuth()
+  const location = useLocation()
   const dashboardUrl = user?.role === 'admin' || user?.role === 1 ? '/orders' : '/my-orders'
 
   // Estado para el modal de producto global (desde búsqueda)
@@ -250,12 +251,13 @@ export default function TopBarShop() {
                   HiOutlineWrenchScrewdriver,
                   HiOutlineQuestionMarkCircle,
                 }[icon]
+                const isActive = location.pathname === to
                 return (
                   <li key={to}>
                     <Link
                       to={to}
                       onClick={() => document.getElementById('shop-drawer').checked = false}
-                      className="flex items-center gap-3 px-4 py-3 rounded-lg text-base-content hover:bg-primary hover:text-primary-content transition-colors duration-200"
+                      className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200 ${isActive ? 'bg-primary text-primary-content' : 'text-base-content hover:bg-primary hover:text-primary-content'}`}
                     >
                       <IconComponent className="size-5 shrink-0" />
                       <span className="font-medium">{label}</span>
