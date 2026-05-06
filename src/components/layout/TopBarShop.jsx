@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { HiOutlineShoppingCart, HiOutlineUserCircle, HiOutlineBars3, HiOutlineMagnifyingGlass, HiXMark } from "react-icons/hi2";
+import { HiOutlineShoppingCart, HiOutlineUserCircle, HiOutlineBars3, HiOutlineMagnifyingGlass, HiXMark, HiOutlineHome, HiOutlineCube, HiOutlineShoppingBag, HiOutlineTag, HiOutlineWrenchScrewdriver, HiOutlineQuestionMarkCircle } from "react-icons/hi2";
 import SearchBar from '../SearchBar'
 import ProductDetailModal from '../ProductDetailModal'
 import { getProduct } from '../../api/products_api'
@@ -225,25 +225,50 @@ export default function TopBarShop() {
 
       <div className="drawer-side" aria-label="Menú lateral">
         <label htmlFor="shop-drawer" aria-label="tanca el menú lateral" className="drawer-overlay"></label>
-        <ul className="menu min-h-full w-80 bg-base-200 p-4" aria-label="Opcions del menú lateral">
-          <li><Link to="/" className="shop-topbar__menu-link">Inici</Link></li>
-          <li><Link to="/products" className="shop-topbar__menu-link">Productes</Link></li>
-          <li><Link to="/packs" className="shop-topbar__menu-link">Packs</Link></li>
-          <li><Link to="/categories" className="shop-topbar__menu-link">Categories</Link></li>
-          <li><Link to="/custom-solutions" className="shop-topbar__menu-link">Solucions Personalitzades</Link></li>
-          <li><Link to="/faqs" className="shop-topbar__menu-link">FAQs</Link></li>
-
-          {!user ? (
-            <li><Link to="/login" className="btn btn-primary mt-4">Inicia sessió</Link></li>
-          ) : (
-            <>
-              {user && (
-                <li><Link to={dashboardUrl} className="btn btn-primary mt-4">Panell d'Usuari</Link></li>
-              )}
-              <li><button onClick={logout} className="btn btn-error mt-2">Tancar sessió</button></li>
-            </>
-          )}
-        </ul>
+        <div className="flex flex-col h-full w-72 bg-base-100 shadow-xl">
+          <div className="flex items-center justify-between px-6 py-5 border-b border-base-300">
+            <span className="text-lg font-bold text-primary">Menú</span>
+            <label htmlFor="shop-drawer" className="btn btn-sm btn-circle btn-ghost">
+              <HiXMark className="size-5" />
+            </label>
+          </div>
+          <nav className="flex-1 overflow-y-auto py-4">
+            <ul className="space-y-1 px-3">
+              {[
+                { to: "/", label: "Inici", icon: "HiOutlineHome" },
+                { to: "/products", label: "Productes", icon: "HiOutlineCube" },
+                { to: "/packs", label: "Packs", icon: "HiOutlineShoppingBag" },
+                { to: "/categories", label: "Categories", icon: "HiOutlineTag" },
+                { to: "/custom-solutions", label: "Solucions Personalitzades", icon: "HiOutlineWrenchScrewdriver" },
+                { to: "/faqs", label: "FAQs", icon: "HiOutlineQuestionMarkCircle" },
+              ].map(({ to, label, icon }) => {
+                const IconComponent = {
+                  HiOutlineHome,
+                  HiOutlineCube,
+                  HiOutlineShoppingBag,
+                  HiOutlineTag,
+                  HiOutlineWrenchScrewdriver,
+                  HiOutlineQuestionMarkCircle,
+                }[icon]
+                return (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      onClick={() => document.getElementById('shop-drawer').checked = false}
+                      className="flex items-center gap-3 px-4 py-3 rounded-lg text-base-content hover:bg-primary hover:text-primary-content transition-colors duration-200"
+                    >
+                      <IconComponent className="size-5 shrink-0" />
+                      <span className="font-medium">{label}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+          <div className="px-6 py-4 border-t border-base-300">
+            <p className="text-xs text-base-400 text-center">© {new Date().getFullYear()} Cerrajeria ABP</p>
+          </div>
+        </div>
       </div>
 
       {isSearchOpen && (
