@@ -268,7 +268,7 @@ export default function TopBarShop() {
             </ul>
           </nav>
           <div className="px-6 py-4 border-t border-base-300">
-            <p className="text-xs text-base-400 text-center">© {new Date().getFullYear()} Cerrajeria ABP</p>
+            <p className="text-xs text-base-400 text-center">© {new Date().getFullYear()} Serralleria Solidària</p>
           </div>
         </div>
       </div>
