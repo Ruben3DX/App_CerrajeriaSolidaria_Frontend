@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard'
 import CategoryCard from '../components/CategoryCard'
 import ProductDetailModal from '../components/ProductDetailModal'
 import Notifications from '../components/Notifications'
+import PurchaseSuccessOverlay from '../components/PurchaseSuccessOverlay'
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react';
@@ -45,7 +46,13 @@ function Shop() {
   const navigate = useNavigate()
   const location = useLocation()
   const locationState = location.state
-  const [notification, setNotification] = useState(() => getInitialNotification(locationState))
+  const [{ notification: _initNotification, overlayMessage: _initOverlay }] = useState(() => {
+    const initial = getInitialNotification(locationState)
+    const isSuccess = initial?.type === "success"
+    return { notification: isSuccess ? null : initial, overlayMessage: isSuccess ? initial.message : null }
+  })
+  const [notification, setNotification] = useState(_initNotification)
+  const [showSuccessOverlay, setShowSuccessOverlay] = useState(_initOverlay)
   
   // Estado para el modal de ver producto
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -99,6 +106,13 @@ function Shop() {
 
   return (
     <div className="shop-home">
+      {showSuccessOverlay && (
+        <PurchaseSuccessOverlay
+          message={showSuccessOverlay}
+          onDone={() => setShowSuccessOverlay(null)}
+        />
+      )}
+
       {notification && (
         <Notifications
           key={notification.id}
