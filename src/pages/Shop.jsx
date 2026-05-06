@@ -206,8 +206,8 @@ function Shop() {
             <div className="feature-list__item feature-list__item--line border-base-300">
               <FiTruck className="feature-list__icon text-primary" strokeWidth={1.8} aria-hidden="true" />
               <div>
-                <h2 className="feature-list__title">Enviament gratuït</h2>
-                <p className="feature-list__text text-base-300">En comandes de més de 60 €</p>
+                <h2 className="feature-list__title">Lliurament ràpid i eficient</h2>
+                <p className="feature-list__text text-base-300">Per a tots els teus projectes de serralleria</p>
               </div>
             </div>
 
