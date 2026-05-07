@@ -1,3 +1,6 @@
+@use '../mixins' as m;
+@use '../functions' as f;
+
 .category-card {
   position: relative;
   overflow: hidden;
@@ -22,9 +25,7 @@
   }
 
   &__empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include m.flex-center;
   }
 
   &__empty-icon {
@@ -35,9 +36,7 @@
   &__actions {
     position: absolute;
     inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include m.flex-center;
     gap: 1.75rem;
     opacity: 0;
     transform: translateY(2rem);
@@ -67,7 +66,7 @@
   }
 
   &__action-text {
-    font-size: 0.875rem;
+    font-size: f.px-to-rem(14);
     line-height: 1;
     white-space: nowrap;
   }

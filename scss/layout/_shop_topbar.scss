@@ -1,3 +1,5 @@
+@use '../mixins' as m;
+
 .shop-topbar {
 
   &__brand {
@@ -33,7 +35,7 @@
     font-weight: 600;
     padding-top: 0;
     padding-bottom: 0;
-    transition: transform 150ms ease-in-out, color 150ms ease-in-out;
+    @include m.transition-base;
 
     &:focus-visible {
       outline: 2px solid var(--color-primary);
@@ -64,8 +66,7 @@
 }
 
 .shop-tobar-end {
-  display: flex;
-  align-items: center;
+  @include m.flex-between;
   gap: clamp(1.5rem, 2vw, 2.5rem);
 
   &__icon {

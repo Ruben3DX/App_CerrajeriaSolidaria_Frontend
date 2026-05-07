@@ -1,3 +1,5 @@
+@use '../mixins' as m;
+
 .shop-layout {
   min-height: 100vh;
 
@@ -9,5 +11,6 @@
 
   &__main {
     width: 100%;
+    @include m.flex-column;
   }
 }
