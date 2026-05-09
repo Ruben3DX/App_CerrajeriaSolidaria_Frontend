@@ -1,6 +1,6 @@
 @use 'variables';
 @use 'mixins';
-@use 'buttons';
+@use 'functions';
 @use 'components/category_card';
 @use 'components/product_card';
 @use 'components/product_detail_modal';
@@ -17,4 +17,3 @@
 @use 'pages/shop_home/shop_footer';
 @use 'pages/products/products';
 @use 'pages/search/search_results';
-@use 'responsive';
