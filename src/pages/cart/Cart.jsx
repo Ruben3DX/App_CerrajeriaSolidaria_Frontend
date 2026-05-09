@@ -942,6 +942,7 @@ function Cart() {
         onClose={closeItemModal}
         entityType={selectedItem?.cartItemType === "pack" ? "pack" : "product"}
         isLoading={isLoadingSelectedItem}
+        onNotify={setNotification}
       />
     </section>
   )

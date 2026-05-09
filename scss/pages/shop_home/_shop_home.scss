@@ -111,6 +111,7 @@
 }
 
 .hero-orbit {
+  --orbit-item-size: clamp(3rem, 6vw, 4rem);
   position: relative;
   width: min(100%, 32rem);
   aspect-ratio: 1;
@@ -126,13 +127,32 @@
 
   &__outer-ring {
     inset: 8%;
-    border: 2px dashed var(--color-primary);
+    border: 2px dashed color-mix(in srgb, var(--color-primary) 82%, white 18%);
+    background:
+      radial-gradient(
+        circle,
+        rgb(255 247 237 / 0.2) 0%,
+        rgb(254 215 170 / 0.24) 34%,
+        rgb(251 146 60 / 0.18) 56%,
+        rgb(249 115 22 / 0.1) 74%,
+        rgb(251 146 60 / 0.04) 88%,
+        transparent 100%
+      );
+    filter: drop-shadow(0 0 1rem rgb(251 146 60 / 0.14));
     animation: shop-orbit-spin 34s linear infinite;
   }
 
   &__inner-ring {
     inset: 24%;
-    border: 1px solid var(--color-primary);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 78%, white 22%);
+    background:
+      radial-gradient(
+        circle,
+        rgb(255 247 237 / 0.18) 0%,
+        rgb(254 215 170 / 0.16) 40%,
+        rgb(251 146 60 / 0.1) 68%,
+        transparent 100%
+      );
   }
 
   &__center {
@@ -166,42 +186,43 @@
     --item-angle: 0deg;
     --card-angle: 0deg;
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: clamp(3rem, 6vw, 4rem);
-    aspect-ratio: 1;
-    margin: calc(clamp(3rem, 6vw, 4rem) / -2);
+    inset: 0;
   }
 
   &__item--unlock {
     --item-angle: 235deg;
     --card-angle: -235deg;
-    transform: rotate(var(--item-angle)) translateX(clamp(8.6rem, 18vw, 13rem));
+    transform: rotate(var(--item-angle));
   }
 
   &__item--lock {
     --item-angle: 340deg;
     --card-angle: -340deg;
-    transform: rotate(var(--item-angle)) translateX(clamp(8.6rem, 18vw, 13rem));
+    transform: rotate(var(--item-angle));
   }
 
   &__item--settings {
     --item-angle: 66deg;
     --card-angle: -66deg;
-    transform: rotate(var(--item-angle)) translateX(clamp(8.6rem, 18vw, 13rem));
+    transform: rotate(var(--item-angle));
   }
 
   &__item--shield {
     --item-angle: 164deg;
     --card-angle: -164deg;
-    transform: rotate(var(--item-angle)) translateX(clamp(8.6rem, 18vw, 13rem));
+    transform: rotate(var(--item-angle));
   }
 
   &__card {
+    position: absolute;
+    top: 0;
+    left: 50%;
     display: grid;
     place-items: center;
-    width: 100%;
-    height: 100%;
+    width: var(--orbit-item-size);
+    height: var(--orbit-item-size);
+    margin-top: calc(var(--orbit-item-size) / -2);
+    margin-left: calc(var(--orbit-item-size) / -2);
     border: 1px solid color-mix(in srgb, var(--color-base-300) 38%, transparent);
     border-radius: 50%;
     background: var(--color-base-100);
@@ -581,5 +602,11 @@
 
   .shop-card-reveal > * {
     transition: none;
+  }
+}
+// Para la orbita en version pequeña
+@media (max-width: 319px) {
+  .hero-box__image-wrap {
+    display: none;
   }
 }

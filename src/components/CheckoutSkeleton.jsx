@@ -105,7 +105,7 @@ function CheckoutPaymentSkeleton() {
 
 function CheckoutReviewSkeleton() {
   return (
-    <div className="checkout-skeleton__panel border-base-300 bg-base-100" aria-hidden="true">
+    <div className="checkout-skeleton__panel checkout-skeleton__panel--review border-base-300 bg-base-100" aria-hidden="true">
       <div className="checkout-skeleton__header">
         <div className="skeleton checkout-skeleton__line checkout-skeleton__line--heading"></div>
         <div className="skeleton checkout-skeleton__line checkout-skeleton__line--subheading"></div>

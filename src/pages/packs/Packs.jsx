@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import { HiArrowLeft } from "react-icons/hi2"
 import { useQuery } from "@tanstack/react-query"
 import { getPack, getPacks } from "../../api/packs_api"
+import Notifications from "../../components/Notifications"
 import ProductCard from "../../components/ProductCard"
 import ProductDetailModal from "../../components/ProductDetailModal"
 import '../../../scss/main_shop.scss'
@@ -13,6 +14,7 @@ function Packs() {
   const [selectedPack, setSelectedPack] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoadingSelectedPack, setIsLoadingSelectedPack] = useState(false);
+  const [notification, setNotification] = useState(null)
 
   // Caché para packs
   const { data: packsData, isLoading: isLoadingPacks } = useQuery({
@@ -52,6 +54,15 @@ function Packs() {
 
   return (
     <div className='products-page'>
+      {notification && (
+        <Notifications
+          key={notification.id}
+          type={notification.type}
+          message={notification.message}
+          onClose={() => setNotification(null)}
+        />
+      )}
+
       <div className="products-page__container">
         <div className="products-page__body">
           <div className="products-top">
@@ -104,6 +115,7 @@ function Packs() {
         onClose={closeProductModal}
         entityType="pack"
         isLoading={isLoadingSelectedPack}
+        onNotify={setNotification}
       />
     </div>
   )

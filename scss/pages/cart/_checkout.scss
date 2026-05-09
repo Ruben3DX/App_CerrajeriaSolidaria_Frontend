@@ -270,6 +270,15 @@
       min-width: 0;
     }
   }
+
+  &__divider {
+    margin: 0.25rem 0;
+    color: var(--color-base-400);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
 }
 
 .payment-methods {
@@ -589,6 +598,17 @@
   &__panel {
     min-height: 25rem;
     padding: clamp(1rem, 3vw, 1.5rem);
+
+    &--review {
+      .checkout-skeleton__line {
+        border-radius: 0.35rem;
+      }
+
+      .checkout-skeleton__product,
+      .checkout-skeleton__product-image {
+        border-radius: 0.4rem;
+      }
+    }
   }
 
   &__summary {
@@ -811,7 +831,7 @@
   &__button {
     width: 100%;
     height: 3rem;
-    border-radius: 100%;
+    border-radius: 0.5rem;
   }
 }
 

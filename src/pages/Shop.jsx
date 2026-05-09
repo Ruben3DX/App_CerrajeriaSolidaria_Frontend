@@ -161,9 +161,7 @@ function Shop() {
             </div>
 
             <div className="hero-box__image-wrap">
-              <img src="/banner.png" alt="Banner de serralleria professional" className='block w-[min(100%,32rem)] min-h-[clamp(18rem,32vw,26rem)] aspect-square mx-auto object-cover rounded-2xl' />
 
-              {/*
               <div className="hero-orbit" aria-label="Serveis de serralleria professional">
                 <div className="hero-orbit__outer-ring" aria-hidden="true"></div>
                 <div className="hero-orbit__inner-ring" aria-hidden="true"></div>
@@ -198,7 +196,6 @@ function Shop() {
                   </div>
                 </div>
               </div>
-              */}
             </div>
           </section>
 
@@ -328,6 +325,7 @@ function Shop() {
         isOpen={isModalOpen} 
         onClose={closeProductModal}
         isLoading={isLoadingSelectedProduct}
+        onNotify={setNotification}
       />
 
       {/* Banner naranja de contacto */}

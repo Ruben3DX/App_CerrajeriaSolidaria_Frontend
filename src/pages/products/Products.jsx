@@ -315,6 +315,7 @@ function Products() {
         isOpen={isModalOpen} 
         onClose={closeProductModal}
         isLoading={isLoadingSelectedProduct}
+        onNotify={setNotification}
       />
     </div>
   )

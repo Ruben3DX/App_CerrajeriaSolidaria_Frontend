@@ -519,6 +519,7 @@ function SearchResults() {
         onClose={closeItemModal}
         entityType={selectedType}
         isLoading={isLoadingItem}
+        onNotify={setNotification}
       />
 
     </div>

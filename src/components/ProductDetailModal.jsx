@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useAuth } from "../context/AuthContext"
 import { HiXMark, HiOutlinePhoto, HiOutlineShoppingCart } from "react-icons/hi2"
@@ -36,10 +36,13 @@ function ProductDetailModal({
   onClose,
   entityType = "product",
   isLoading = false,
+  onNotify,
 }) {
+  const IMAGE_ZOOM_SCALE = 2.6
   const { user } = useAuth()
   const queryClient = useQueryClient()
   const isAdmin = user?.role === "admin"
+  const activeImageFrameRef = useRef(null)
 
   const [quantity, setQuantity] = useState(1)
   const [activeImageIndex, setActiveImageIndex] = useState(0)
@@ -47,6 +50,8 @@ function ProductDetailModal({
   const [isAddingToCart, setIsAddingToCart] = useState(false)
   const [localCartVersion, setLocalCartVersion] = useState(0)
   const [isContentReady, setIsContentReady] = useState(false)
+  const [isZoomActive, setIsZoomActive] = useState(false)
+  const [zoomPosition, setZoomPosition] = useState({ x: 0.5, y: 0.5 })
   const { data: cartOrder } = useQuery({
     queryKey: ["cart-order"],
     queryFn: async () => {
@@ -118,6 +123,11 @@ function ProductDetailModal({
     setActiveImageIndex(0)
   }, [productId, entityType, isOpen])
 
+  useEffect(() => {
+    setIsZoomActive(false)
+    setZoomPosition({ x: 0.5, y: 0.5 })
+  }, [activeImageIndex, productId, entityType, isOpen])
+
   const currentPrice = isPack
     ? (product?.total_price ? parseFloat(product.total_price).toFixed(2) : '0.00')
     : product?.discount > 0
@@ -145,8 +155,17 @@ function ProductDetailModal({
   const handleAddToCart = async () => {
     setNotification(null)
 
+    const showNotification = (nextNotification) => {
+      if (onNotify) {
+        onNotify(nextNotification)
+        return
+      }
+
+      setNotification(nextNotification)
+    }
+
     if (isOutOfStock || !isQuantityAvailable) {
-      setNotification({
+      showNotification({
         id: Date.now(),
         type: "info",
         message: isOutOfStock
@@ -191,7 +210,7 @@ function ProductDetailModal({
         setLocalCartVersion((currentVersion) => currentVersion + 1)
       }
 
-       setNotification({
+       showNotification({
          id: Date.now(),
          type: wasAdded ? "success" : "info",
          message: wasAdded
@@ -203,7 +222,7 @@ function ProductDetailModal({
         ? Object.values(error.response.data.errors)[0]?.[0]
         : null
 
-      setNotification({
+      showNotification({
         id: Date.now(),
         type: "error",
         message: validationMessage || error.response?.data?.message || "No hem pogut afegir el producte al carret.",
@@ -213,10 +232,56 @@ function ProductDetailModal({
     }
   }
 
+  const updateZoomPositionFromPoint = (clientX, clientY) => {
+    const imageFrame = activeImageFrameRef.current
+
+    if (!imageFrame) {
+      return
+    }
+
+    const rect = imageFrame.getBoundingClientRect()
+    const relativeX = (clientX - rect.left) / rect.width
+    const relativeY = (clientY - rect.top) / rect.height
+
+    setZoomPosition({
+      x: Math.min(Math.max(relativeX, 0), 1),
+      y: Math.min(Math.max(relativeY, 0), 1),
+    })
+  }
+
+  const handleImagePointerEnter = (event) => {
+    if (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen") {
+      return
+    }
+
+    setIsZoomActive(true)
+    updateZoomPositionFromPoint(event.clientX, event.clientY)
+  }
+
+  const handleImagePointerMove = (event) => {
+    if (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen") {
+      return
+    }
+
+    if (!isZoomActive) {
+      setIsZoomActive(true)
+    }
+
+    updateZoomPositionFromPoint(event.clientX, event.clientY)
+  }
+
+  const handleImagePointerLeave = () => {
+    setIsZoomActive(false)
+  }
+
   const modalTitleId = `product-detail-title-${product?.id || 'null'}`
   const modalDescriptionId = `product-detail-description-${product?.id || 'null'}`
   const quantityInputId = `quantity-${product?.id || 'null'}`
   const cartFeedbackId = `cart-feedback-${product?.id || 'null'}`
+  const zoomViewportSize = 100 / IMAGE_ZOOM_SCALE
+  const zoomViewportOffset = zoomViewportSize / 2
+  const zoomViewportLeft = Math.min(Math.max((zoomPosition.x * 100) - zoomViewportOffset, 0), 100 - zoomViewportSize)
+  const zoomViewportTop = Math.min(Math.max((zoomPosition.y * 100) - zoomViewportOffset, 0), 100 - zoomViewportSize)
 
   const skeletonContent = (
     <div className="product-pack-show__skeleton" aria-hidden="true">
@@ -317,11 +382,54 @@ function ProductDetailModal({
                       id={slideId}
                       className="carousel-item product-pack-show__carousel-item w-full"
                     >
-                      <div className="product-pack-show__main-image bg-base-500">
+                      <div
+                        ref={index === activeImageIndex ? activeImageFrameRef : null}
+                        className={`product-pack-show__main-image bg-base-500 ${
+                          isZoomActive && index === activeImageIndex
+                            ? "product-pack-show__main-image--zoom-active"
+                            : ""
+                        }`}
+                        onPointerEnter={index === activeImageIndex ? handleImagePointerEnter : undefined}
+                        onPointerMove={index === activeImageIndex ? handleImagePointerMove : undefined}
+                        onPointerLeave={index === activeImageIndex ? handleImagePointerLeave : undefined}
+                      >
                         <img
                           src={`/storage/${image.path}`}
                           alt={`${product?.name || "Producte"} - imatge ${index + 1}`}
                         />
+                        <div
+                          className={`product-pack-show__zoom-panel ${
+                            isZoomActive && index === activeImageIndex
+                              ? "product-pack-show__zoom-panel--active"
+                              : ""
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <div className="product-pack-show__zoom-preview">
+                            <img
+                              src={`/storage/${image.path}`}
+                              alt=""
+                              className="product-pack-show__zoom-preview-image"
+                              style={{
+                                transform: `scale(${IMAGE_ZOOM_SCALE})`,
+                                transformOrigin: `${zoomPosition.x * 100}% ${zoomPosition.y * 100}%`,
+                              }}
+                            />
+                          </div>
+
+                          <div className="product-pack-show__zoom-minimap">
+                            <img src={`/storage/${image.path}`} alt="" />
+                            <span
+                              className="product-pack-show__zoom-minimap-viewport"
+                              style={{
+                                width: `${zoomViewportSize}%`,
+                                height: `${zoomViewportSize}%`,
+                                left: `${zoomViewportLeft}%`,
+                                top: `${zoomViewportTop}%`,
+                              }}
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
                   )

@@ -85,6 +85,7 @@
   }
 
   &__main-image {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -99,6 +100,66 @@
       height: 100%;
       object-fit: contain;
     }
+  }
+
+  &__main-image--zoom-active {
+    cursor: crosshair;
+  }
+
+  &__zoom-panel {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+
+  &__zoom-panel--active {
+    opacity: 1;
+  }
+
+  &__zoom-preview {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    background: var(--color-base-100);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+  }
+
+  &__zoom-preview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    will-change: transform;
+  }
+
+  &__zoom-minimap {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+    width: clamp(4.5rem, 18vw, 6.5rem);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.55);
+    background: rgb(255 255 255 / 0.88);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.18);
+    backdrop-filter: blur(10px);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__zoom-minimap-viewport {
+    position: absolute;
+    border: 2px solid var(--color-primary);
+    border-radius: 0.35rem;
+    box-shadow: 0 0 0 999px rgb(255 255 255 / 0.08);
+    background: rgb(255 255 255 / 0.08);
   }
 
   &__placeholder {
@@ -603,6 +664,33 @@
     &__cart-button {
       font-size: 1rem;
       padding: 0 0.5rem;
+    }
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .product-pack-show {
+    &__zoom-minimap {
+      width: clamp(4rem, 22vw, 5.5rem);
+      top: 0.625rem;
+      right: 0.625rem;
+    }
+
+    &__main-image,
+    &__main-image--zoom-active {
+      cursor: default;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-pack-show {
+    &__main-image {
+      cursor: zoom-in;
+    }
+
+    &__main-image--zoom-active {
+      cursor: crosshair;
     }
   }
 }

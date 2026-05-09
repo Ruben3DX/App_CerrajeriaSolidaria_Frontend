@@ -300,8 +300,8 @@ function Checkout() {
                 <input id="checkout-email" className="input input-bordered" type="email" name="email" value={getFieldValue("email")} onChange={handleChange} aria-describedby={userDataDescriptionId} placeholder="Ex: client@email.com" required />
               </label>
 
-              <div className="checkout-form__field checkout-form__field--wide">
-                <p className="font-medium mb-3">Dirección de envío</p>
+              <div className="checkout-form__field checkout-form__field--wide" aria-hidden="true">
+                <div className="divider checkout-form__divider">Adreça d'enviament</div>
               </div>
 
               <label className="checkout-form__field checkout-form__field--wide" htmlFor="checkout-address">
@@ -357,8 +357,8 @@ function Checkout() {
               </div>
               {getFieldValue("use_billing_address") && (
                 <>
-                  <div className="checkout-form__field checkout-form__field--wide">
-                    <p className="font-medium mb-3">Dirección de facturación</p>
+                  <div className="checkout-form__field checkout-form__field--wide" aria-hidden="true">
+                    <div className="divider checkout-form__divider">Adreça de facturació</div>
                   </div>
 
                   <label className="checkout-form__field checkout-form__field--wide" htmlFor="checkout-billing-address">
@@ -472,8 +472,8 @@ function Checkout() {
 
               {useInstallationAddress && (
                 <>
-                  <div className="checkout-form__field checkout-form__field--wide">
-                    <p className="font-medium mb-3">Dirección de instal·lació</p>
+                  <div className="checkout-form__field checkout-form__field--wide" aria-hidden="true">
+                    <div className="divider checkout-form__divider">Adreça d'instal·lació</div>
                   </div>
 
                   <label className="checkout-form__field checkout-form__field--wide" htmlFor="checkout-installation-address">
