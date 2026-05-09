@@ -24,35 +24,37 @@ function CategoryCard({ category }) {
       tabIndex={0}
       aria-label={`Veure la categoria ${category.name}`}
     >
-      {imagePath && failedImagePath !== imagePath ? (
-        <img
-          src={`/storage/${imagePath}`}
-          alt={category.name}
-          className="category-card__image"
-          onError={() => setFailedImagePath(imagePath)}
-        />
-      ) : (
-        <div className="category-card__empty bg-base-300/10" aria-label={`Sense imatge per a la categoria ${category.name}`}>
-          <HiOutlinePhoto className="category-card__empty-icon text-base-400/60" aria-hidden="true" />
-        </div>
-      )}
+      <div className="category-card__media">
+        {imagePath && failedImagePath !== imagePath ? (
+          <img
+            src={`/storage/${imagePath}`}
+            alt={category.name}
+            className="category-card__image"
+            onError={() => setFailedImagePath(imagePath)}
+          />
+        ) : (
+          <div className="category-card__empty bg-base-300/10" aria-label={`Sense imatge per a la categoria ${category.name}`}>
+            <HiOutlinePhoto className="category-card__empty-icon text-base-400/60" aria-hidden="true" />
+          </div>
+        )}
 
-      <div className="category-card__actions">
-        <button
-          type="button"
-          className="category-card__action category-card__action--view"
-          onClick={(event) => {
-            event.stopPropagation()
-            handleNavigate()
-          }}
-          aria-label={`Veure la categoria ${category.name}`}
-        >
-          <HiOutlineEye className="category-card__action-icon" aria-hidden="true" />
-          <span className="category-card__action-text">Visualitzar</span>
-        </button>
+        <div className="category-card__actions">
+          <button
+            type="button"
+            className="category-card__action category-card__action--view"
+            onClick={(event) => {
+              event.stopPropagation()
+              handleNavigate()
+            }}
+            aria-label={`Veure la categoria ${category.name}`}
+          >
+            <HiOutlineEye className="category-card__action-icon" aria-hidden="true" />
+            <span className="category-card__action-text">Visualitzar</span>
+          </button>
+        </div>
       </div>
 
-      <div className="category-card__content">
+      <div className="category-card__body">
         <h3 className="category-card__name">{category.name}</h3>
         <p className="category-card__link text-primary">
           Explorar col·lecció

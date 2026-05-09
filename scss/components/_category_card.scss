@@ -2,16 +2,21 @@
 @use '../functions' as f;
 
 .category-card {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  aspect-ratio: 1 / 0.82;
-  min-height: 14rem;
   border-width: 1px;
   border-radius: 1.5rem;
   background: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
   cursor: pointer;
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+
+  &__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
 
   &__image,
   &__empty {
@@ -71,11 +76,7 @@
     white-space: nowrap;
   }
 
-  &__content {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
+  &__body {
     padding: 1.5rem;
   }
 
@@ -122,7 +123,6 @@
     .category-card__image,
     .category-card__empty {
       transform: scale(1.1);
-      filter: blur(2px);
     }
 
     .category-card__actions {
@@ -133,24 +133,24 @@
 }
 
 .category-card-skeleton {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  aspect-ratio: 1 / 0.82;
-  min-height: 14rem;
   border: 1px solid color-mix(in srgb, var(--color-base-300) 45%, var(--color-base-100));
   border-radius: 1.5rem;
 
+  &__media {
+    aspect-ratio: 4 / 3;
+  }
+
   &__line {
-    position: absolute;
-    right: 1.5rem;
-    bottom: 3.25rem;
-    left: 1.5rem;
+    margin: 1.5rem;
     height: 1.5rem;
     max-width: 12rem;
 
     &::after {
       position: absolute;
-      top: 2.25rem;
+      top: 0;
       left: 0;
       width: 9rem;
       height: 0.9rem;
