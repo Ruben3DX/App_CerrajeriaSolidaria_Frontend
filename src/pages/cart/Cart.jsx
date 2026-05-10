@@ -194,6 +194,7 @@ function CartItem({ product, onQuantityChange, onInstallationChange, onKeysChang
           <div className="cart-item__prices">
             {hasDiscount && <span className="cart-item__old-price text-base-300">{formatPrice(oldLineTotal)}</span>}
             <strong className="cart-item__price">{formatPrice(lineTotal)}</strong>
+            <p className="cart-item__vat-note text-base-400">Sense IVA inclòs</p>
           </div>
         </div>
       </div>
@@ -206,6 +207,7 @@ function CartPackItem({ pack, onQuantityChange, onProductInstallationChange, onP
   const quantity = Number(pack?.pivot?.quantity || 1)
   const availableStock = Number(pack?.stock || 0)
   const quantityId = `cart-quantity-pack-${pack.id}`
+  const packProductsId = `cart-pack-products-${pack.id}`
   const currentPrice = getProductPrice(pack)
   const unitPriceExcludingVat = getPriceExcludingVat(currentPrice)
   const lineTotal = unitPriceExcludingVat * quantity
@@ -241,9 +243,15 @@ function CartPackItem({ pack, onQuantityChange, onProductInstallationChange, onP
             className="cart-item__expand"
             onClick={() => setIsExpanded(!isExpanded)}
             aria-expanded={isExpanded}
-            aria-label={isExpanded ? "Col·lapsar pack" : "Expandir pack"}
+            aria-controls={packProductsId}
+            aria-label={isExpanded ? "Amagar productes del pack" : "Veure productes del pack"}
           >
-            {isExpanded ? "▲" : "▼"}
+            <span className="cart-item__expand-count">
+              {packProducts.length} {packProducts.length === 1 ? "producte" : "productes"}
+            </span>
+            <span className={`cart-item__expand-icon${isExpanded ? " is-expanded" : ""}`} aria-hidden="true">
+              ▾
+            </span>
           </button>
 
           <ConfirmableModal
@@ -281,11 +289,12 @@ function CartPackItem({ pack, onQuantityChange, onProductInstallationChange, onP
 
           <div className="cart-item__prices">
             <strong className="cart-item__price">{formatPrice(lineTotal)}</strong>
+            <p className="cart-item__vat-note text-base-400">Sense IVA inclòs</p>
           </div>
         </div>
 
         {isExpanded && (
-          <div className="cart-item__pack-products">
+          <div id={packProductsId} className="cart-item__pack-products">
             <h4 className="cart-item__pack-products-title">Productes del pack:</h4>
             {packProducts.map((product) => {
               const productInstallable = isProductInstallable(product)

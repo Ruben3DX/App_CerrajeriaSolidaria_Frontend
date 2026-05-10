@@ -97,7 +97,7 @@ function ProductCard({ product, onView }) {
         </p>
 
         <div className="product-card__bottom">
-          <div>
+          <div className={`product-card__price-group ${!isPack && product.discount > 0 ? "product-card__price-group--discount" : ""}`}>
             <p id={productPriceId} className="product-card__price">
               {currentPrice}€
             </p>

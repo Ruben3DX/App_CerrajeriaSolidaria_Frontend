@@ -106,7 +106,12 @@ function CheckoutReviewProduct({ product }) {
               aria-controls={packProductsId}
               aria-label={isExpanded ? "Amagar productes del pack" : "Mostrar productes del pack"}
             >
-              {isExpanded ? "▲" : "▼"}
+              <span className="checkout-review-product__expand-count">
+                {packProducts.length} {packProducts.length === 1 ? "producte" : "productes"}
+              </span>
+              <span className={`checkout-review-product__expand-icon${isExpanded ? " is-expanded" : ""}`} aria-hidden="true">
+                ▾
+              </span>
             </button>
           )}
         </div>

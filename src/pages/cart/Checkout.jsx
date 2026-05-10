@@ -309,11 +309,6 @@ function Checkout() {
                 <input id="checkout-address" className="input input-bordered" type="text" name="street" value={getFieldValue("street")} onChange={handleChange} aria-describedby={userDataDescriptionId} placeholder="Carrer, número de porta..." required />
               </label>
 
-              <label className="checkout-form__field" htmlFor="checkout-zip-code">
-                <span>Codi postal *</span>
-                <input id="checkout-zip-code" className="input input-bordered" type="text" name="zip_code" value={getFieldValue("zip_code")} onChange={handleChange} aria-describedby={userDataDescriptionId} placeholder="Ex: 08001" required />
-              </label>
-
               <label className="checkout-form__field" htmlFor="checkout-floor">
                 <span>Pis</span>
                 <input id="checkout-floor" className="input input-bordered" type="text" name="floor" value={getFieldValue("floor")} onChange={handleChange} aria-describedby={userDataDescriptionId} placeholder="Pis (ex: 1r, 2n)" />
@@ -322,6 +317,11 @@ function Checkout() {
               <label className="checkout-form__field" htmlFor="checkout-staircase">
                 <span>Escala</span>
                 <input id="checkout-staircase" className="input input-bordered" type="text" name="staircase" value={getFieldValue("staircase")} onChange={handleChange} aria-describedby={userDataDescriptionId} placeholder="Escala (ex.: A, B)" />
+              </label>
+
+              <label className="checkout-form__field" htmlFor="checkout-zip-code">
+                <span>Codi postal *</span>
+                <input id="checkout-zip-code" className="input input-bordered" type="text" name="zip_code" value={getFieldValue("zip_code")} onChange={handleChange} aria-describedby={userDataDescriptionId} placeholder="Ex: 08001" required />
               </label>
 
               <label className="checkout-form__field" htmlFor="checkout-province">

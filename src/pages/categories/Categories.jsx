@@ -33,8 +33,16 @@ function Categories() {
           </div>
           <div className="categories-list">
             {loading ? categorySkeletons.map((_, index) => (
-              <div className="category-card-skeleton skeleton" key={`category-skeleton-${index}`} aria-hidden="true">
-                <div className="skeleton category-card-skeleton__line"></div>
+              <div className="category-card-skeleton" key={`category-skeleton-${index}`} aria-hidden="true">
+                <div className="skeleton category-card-skeleton__media">
+                  <div className="category-card-skeleton__actions">
+                    <div className="skeleton category-card-skeleton__action"></div>
+                  </div>
+                </div>
+                <div className="category-card-skeleton__body">
+                  <div className="skeleton category-card-skeleton__line category-card-skeleton__line--title"></div>
+                  <div className="skeleton category-card-skeleton__line category-card-skeleton__line--link"></div>
+                </div>
               </div>
             )) : categories.length > 0 ? categories.map((category) => (
               <CategoryCard key={category.id} category={category} />

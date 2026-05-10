@@ -66,7 +66,7 @@ function Notifications({ type, title, message, errors, autoClose = true, onClose
   return (
     <div 
       role="alert" 
-      className={`fixed bottom-4 left-3 right-3 w-auto max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-lg z-50 animate-slide-in sm:bottom-12 sm:left-auto sm:right-2 sm:w-102 sm:max-w-[calc(100vw-1rem)] ${currentNotification.className}`}
+      className={`fixed bottom-4 left-3 right-3 w-auto max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-lg z-[1100] animate-slide-in sm:bottom-12 sm:left-auto sm:right-2 sm:w-102 sm:max-w-[calc(100vw-1rem)] ${currentNotification.className}`}
       style={{
         opacity: isClosing ? 0 : 1,
         pointerEvents: isClosing ? 'none' : 'auto',

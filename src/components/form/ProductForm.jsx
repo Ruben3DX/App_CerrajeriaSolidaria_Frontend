@@ -9,6 +9,11 @@ import ConfirmableModal from '../ConfirmableModal';
 import { HiArrowLeft, HiPhoto } from 'react-icons/hi2';
 import MultiSelectFeatures from '../MultiSelectFeatures';
 
+const formatPrice = (value) => new Intl.NumberFormat('ca-ES', {
+  style: 'currency',
+  currency: 'EUR',
+}).format(Number(value || 0))
+
 function ProductForm({ initialData, submitText, title, subtitle, backLink }) {
   const navigate = useNavigate();
   const fileInputRef = useRef(null)
@@ -46,6 +51,9 @@ function ProductForm({ initialData, submitText, title, subtitle, backLink }) {
       feature_ids: []
     }
   })
+  const grossPrice = Number(form.price || 0)
+  const discountPercentage = Math.min(Math.max(Number(form.discount || 0), 0), 100)
+  const discountedGrossPrice = grossPrice * (1 - discountPercentage / 100)
 
   /* Se obtiene el ID de la imagen destacada */
   useEffect(() => {
@@ -244,7 +252,9 @@ function ProductForm({ initialData, submitText, title, subtitle, backLink }) {
           <h3 className="text-[20px] font-semibold col-span-1 md:col-span-3">Preu i estoc</h3>
           {/* Precio */}
           <div className="w-full">
-            <label className="label text-base-content" htmlFor='price'>Preu (€) *</label>
+            <label className="label text-base-content" htmlFor='price'>
+              <span>Preu amb IVA (€) *</span>
+            </label>
             <input type="number" name="price" id='price' autoComplete="off" value={form.price} onChange={handleChange} placeholder="0.00" className="input w-full" required step="0.01"/>
           </div>
 
@@ -258,6 +268,9 @@ function ProductForm({ initialData, submitText, title, subtitle, backLink }) {
           <div className="w-full">
             <label className="label text-base-content" htmlFor='discount'>Descompte (%):</label>
             <input type="number" name="discount" id='discount' autoComplete="off" value={form.discount} onChange={handleChange} placeholder="0" className="input w-full"/>
+            <div className="mt-2 text-sm text-base-content/60">
+              <p>Preu final: {formatPrice(discountedGrossPrice)}</p>
+            </div>
           </div>
         </div>
 

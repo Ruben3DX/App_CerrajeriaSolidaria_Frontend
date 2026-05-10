@@ -130,7 +130,7 @@ function Shop() {
               <h1 id="shop-hero-title" className="hero-box__title text-5xl lg:text-7xl font-black leading-tight tracking-tighter">
                 <span className="hero-box__line hero-box__line--nowrap flex flex-wrap items-center gap-x-3 md:gap-x-4">
                   <span>El millor</span>
-                  <span className="text-rotate text-primary duration-20000 inline-grid px-2 ml-2">
+                  <span className="text-rotate text-primary duration-12000 inline-grid px-2 ml-2">
                     <span>
                       <span>servei</span>
                       <span>preu</span>
@@ -298,8 +298,16 @@ function Shop() {
 
           <div className="categories-grid">
             {isLoadingCategories ? categorySkeletons.map((_, index) => (
-              <div className="category-card-skeleton skeleton" key={`featured-category-skeleton-${index}`} aria-hidden="true">
-                <div className="skeleton category-card-skeleton__line"></div>
+              <div className="category-card-skeleton" key={`featured-category-skeleton-${index}`} aria-hidden="true">
+                <div className="skeleton category-card-skeleton__media">
+                  <div className="category-card-skeleton__actions">
+                    <div className="skeleton category-card-skeleton__action"></div>
+                  </div>
+                </div>
+                <div className="category-card-skeleton__body">
+                  <div className="skeleton category-card-skeleton__line category-card-skeleton__line--title"></div>
+                  <div className="skeleton category-card-skeleton__line category-card-skeleton__line--link"></div>
+                </div>
               </div>
             )) : importantCategories && importantCategories.length > 0 ? importantCategories.map((category, index) => (
               <div className="shop-card-reveal" key={category.id} style={{ '--reveal-delay': `${Math.min(index, 5) * 70}ms` }}>

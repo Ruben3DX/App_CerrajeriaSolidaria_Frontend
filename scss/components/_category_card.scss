@@ -138,26 +138,49 @@
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-base-300) 45%, var(--color-base-100));
   border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 
   &__media {
+    position: relative;
     aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  &__actions {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  &__action {
+    width: 8.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1.5rem;
   }
 
   &__line {
-    margin: 1.5rem;
-    height: 1.5rem;
-    max-width: 12rem;
+    height: 1rem;
+    border-radius: 9999px;
+  }
 
-    &::after {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 9rem;
-      height: 0.9rem;
-      border-radius: inherit;
-      background: inherit;
-      content: "";
-    }
+  &__line--title {
+    height: 1.6rem;
+    width: min(70%, 12rem);
+  }
+
+  &__line--link {
+    width: min(52%, 9rem);
   }
 }
 

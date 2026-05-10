@@ -63,6 +63,16 @@ export default function FooterShop() {
                 <span>Email:</span> <a href="mailto:empresa@serralleriasolidaria.cat">empresa@serralleriasolidaria.cat</a>
               </li>
             </ul>
+
+            <div className="footer-shop__payments" aria-label="Mètodes de pagament disponibles">
+              <h3>Pagament segur</h3>
+              <p>Acceptem pagament amb targeta.</p>
+              <div className="payment-method__logos footer-shop__payments-logos" aria-label="Visa, Mastercard i American Express">
+                <span>VISA</span>
+                <span>MC</span>
+                <span>AMEX</span>
+              </div>
+            </div>
           </div>
 
           {/* Columna 4: Redes sociales */}

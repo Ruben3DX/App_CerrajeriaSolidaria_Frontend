@@ -112,6 +112,33 @@
     }
   }
 
+  &__payments {
+    margin-top: clamp(1.25rem, 4vw, 1.5rem);
+
+    h3 {
+      font-size: clamp(1rem, 3vw, 1.125rem);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin: 0 0 0.875rem;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: clamp(0.8125rem, 2.5vw, 0.875rem);
+      line-height: 1.5;
+    }
+
+    &-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+
+      span {
+        color: white;
+      }
+    }
+  }
+
   &__social {
     h3 {
       font-size: clamp(1rem, 3vw, 1.125rem);

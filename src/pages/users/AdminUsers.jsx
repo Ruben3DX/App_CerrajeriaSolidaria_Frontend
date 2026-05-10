@@ -10,6 +10,17 @@ function AdminUsers() {
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
   const [notification, setNotification] = useState(null)
+  const [updatingUserId, setUpdatingUserId] = useState(null)
+  const [pendingRoleChange, setPendingRoleChange] = useState(null)
+
+  const isAdminRole = (role) => role === 1 || role === 'admin'
+  const getRoleValue = (role) => (isAdminRole(role) ? 'admin' : 'user')
+  const getRoleLabel = (role) => (getRoleValue(role) === 'admin' ? 'Admin' : 'Usuari')
+  const getRoleSelectClassName = (role) => (
+    getRoleValue(role) === 'admin'
+      ? 'border-success-content bg-success text-success-content focus:border-success focus:outline-success'
+      : 'border-info-content bg-info text-info-content focus:border-info focus:outline-info'
+  )
 
   // Obtencion de los usuarios de la APP
   useEffect(() => {
@@ -22,10 +33,10 @@ function AdminUsers() {
       .finally(() => setLoading(false))
   }, [])
 
-  const handleRoleChange = (user) => {
-    const newRole = (user.role === 1 || user.role === 'admin') ? 'user' : 'admin'
+  const handleRoleChange = (user, newRole) => {
     const newRoleName = newRole === 'admin' ? 'Admin' : 'Usuari'
 
+    setUpdatingUserId(user.id)
     updateUser(user.id, { role: newRole })
       .then(() => {
         getUsers()
@@ -35,6 +46,10 @@ function AdminUsers() {
       .catch(err => {
         console.error(err)
         setNotification({ id: Date.now(), type: "error", message: `No s'ha pogut canviar el rol a ${newRoleName}`})
+      })
+      .finally(() => {
+        setUpdatingUserId(null)
+        setPendingRoleChange(null)
       })
   }
 
@@ -57,6 +72,34 @@ function AdminUsers() {
     <div>
       {notification && (
         <Notifications key={notification.id} type={notification.type} message={notification.message} onClose={() => setNotification(null)}/>
+      )}
+      {pendingRoleChange && (
+        <dialog className="modal modal-open" role="dialog" aria-modal="true">
+          <div className="modal-box max-h-[calc(100dvh-2rem)] w-[calc(100vw-1.5rem)] max-w-lg overflow-y-auto p-4 sm:w-11/12 sm:p-6">
+            <h3 className="font-bold text-lg">Canviar rol de l&apos;usuari</h3>
+            <p className="py-4 break-words">
+              {`Segur que vols canviar el rol de l'usuari "${pendingRoleChange.user.name}" de ${getRoleLabel(pendingRoleChange.user.role)} a ${getRoleLabel(pendingRoleChange.newRole)}?`}
+            </p>
+            <div className="modal-action flex-col gap-2 sm:flex-row">
+              <div className="w-full sm:w-auto">
+                <button
+                  type="button"
+                  className="btn w-full sm:w-auto"
+                  onClick={() => setPendingRoleChange(null)}
+                >
+                  Cancel·lar
+                </button>
+              </div>
+              <button
+                type="button"
+                className="btn btn-error w-full sm:w-auto"
+                onClick={() => handleRoleChange(pendingRoleChange.user, pendingRoleChange.newRole)}
+              >
+                Confirmar
+              </button>
+            </div>
+          </div>
+        </dialog>
       )}
       <div className='w-full flex flex-row justify-between mb-5'>
         <h1 className='text-2xl font-bold text-base-content'>Usuaris</h1>
@@ -105,15 +148,21 @@ function AdminUsers() {
                        <td className='border-base-300'>{user.shipping_address || ''}</td>
                        <td className='border-base-300'>{user.shipping_zip_code || ''}</td>
                       <td className='border-base-300'>
-                        <ConfirmableModal
-                          title="Canviar rol de l'usuari"
-                          message={`Segur que vols canviar el rol de l'usuari "${user.name}" de ${user.role === 1 || user.role === 'admin' ? 'Admin' : 'Usuari'} a ${user.role === 1 || user.role === 'admin' ? 'Usuari' : 'Admin'}?`}
-                          onConfirm={() => handleRoleChange(user)}
+                        <select
+                          value={getRoleValue(user.role)}
+                          onChange={(event) => {
+                            const newRole = event.target.value
+                            if (newRole === getRoleValue(user.role)) return
+                            setPendingRoleChange({ user, newRole })
+                          }}
+                          disabled={updatingUserId === user.id}
+                          className={`select select-sm w-28 text-center font-semibold ${getRoleSelectClassName(user.role)}`}
+                          style={{ textAlignLast: 'center' }}
+                          aria-label={`Canviar rol de ${user.name}`}
                         >
-                          <p className={`p-1 text-center border rounded-lg w-20 font-medium cursor-pointer hover:opacity-80 transition-opacity ${user.role === 1 || user.role === 'admin' ? "bg-success text-success-content" : "bg-info text-info-content"}`}>
-                            {user.role === 1 || user.role === 'admin' ? 'Admin' : 'Usuari'}
-                          </p>
-                        </ConfirmableModal>
+                          <option value="admin">Admin</option>
+                          <option value="user">Usuari</option>
+                        </select>
                       </td>
                       <td className='border-base-300'>
                         <div className='flex items-center gap-2'>

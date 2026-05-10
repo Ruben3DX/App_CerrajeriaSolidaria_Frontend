@@ -466,6 +466,13 @@
     font-weight: 700;
   }
 
+  &__price-group--discount {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
   &__old-price {
     font-size: 0.75rem;
     text-decoration: line-through;
