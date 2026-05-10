@@ -407,7 +407,8 @@
 .contact-banner {
   flex-direction: column;
   gap: 1.25rem;
-  padding: 2.5rem 1rem;
+  min-height: clamp(22rem, 42vw, 30rem);
+  padding: clamp(3.5rem, 7vw, 5.5rem) 1rem;
 
   &__title {
     font-size: clamp(1.5rem, 3vw, 1.875rem);
@@ -416,14 +417,17 @@
   }
 
   &__text {
-    width: min(100%, 22.5rem);
+    width: min(100%, 30rem);
     font-size: 1.125rem;
     text-align: center;
+    line-height: 1.6;
   }
 
   &__button {
     border-radius: 5rem;
     font-size: 0.875rem;
+    padding-inline: 1.5rem;
+    min-height: 3rem;
   }
 }
 

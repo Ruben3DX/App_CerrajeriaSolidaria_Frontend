@@ -19,7 +19,10 @@ const checkoutDataKey = "checkoutCustomerData"
 function CheckoutPayment() {
   const navigate = useNavigate()
   const { user, loading: authLoading } = useAuth()
-  const [paymentMethod, setPaymentMethod] = useState(sessionStorage.getItem(checkoutPaymentKey) || "bizum")
+  const [paymentMethod, setPaymentMethod] = useState(() => {
+    const storedPaymentMethod = sessionStorage.getItem(checkoutPaymentKey)
+    return storedPaymentMethod === "card" || storedPaymentMethod === "paypal" ? storedPaymentMethod : "paypal"
+  })
   const { data: cartOrder, isLoading, isError } = useQuery({
     queryKey: ["cart-order"],
     queryFn: async () => {
@@ -174,15 +177,7 @@ function CheckoutPayment() {
                 <input id="payment-paypal" className="radio radio-primary" type="radio" name="paymentMethod" value="paypal" checked={paymentMethod === "paypal"} onChange={(event) => setPaymentMethod(event.target.value)} />
                 <span>PayPal</span>
               </span>
-              <span className="payment-method__brand payment-method__brand--paypal" aria-hidden="true">PayPal</span>
-            </label>
-
-            <label className="payment-method border-base-300" htmlFor="payment-bizum">
-              <span className="payment-method__choice">
-                <input id="payment-bizum" className="radio radio-primary" type="radio" name="paymentMethod" value="bizum" checked={paymentMethod === "bizum"} onChange={(event) => setPaymentMethod(event.target.value)} />
-                <span>Bizum</span>
-              </span>
-              <span className="payment-method__brand payment-method__brand--bizum" aria-hidden="true">bizum</span>
+              <span className="payment-method__brand payment-method__brand--paypal" aria-hidden="true">PayPal <span className="payment-method__brand-note">(testing)</span></span>
             </label>
           </form>
         </section>
