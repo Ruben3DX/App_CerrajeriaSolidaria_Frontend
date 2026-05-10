@@ -107,12 +107,12 @@ function SnakeGame() {
     stateRef.current.food = p
   }, [])
 
-  const startGame = useCallback(() => {
+  const startGame = useCallback((initialDirection = { x: 1, y: 0 }) => {
     const s = stateRef.current
     if (s.loop) clearInterval(s.loop)
     s.snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }]
-    s.dir = { x: 1, y: 0 }
-    s.nextDir = { x: 1, y: 0 }
+    s.dir = initialDirection
+    s.nextDir = initialDirection
     s.score = 0
     s.status = 'playing'
     setScore(0)
@@ -152,6 +152,25 @@ function SnakeGame() {
     }, 120)
   }, [draw, placeFood])
 
+  const setDirection = useCallback((nextDirection) => {
+    const st = stateRef.current
+    if (st.status === 'idle' || st.status === 'over') {
+      startGame(nextDirection)
+      return
+    }
+
+    if (
+      (nextDirection.x === 1 && st.dir.x === -1) ||
+      (nextDirection.x === -1 && st.dir.x === 1) ||
+      (nextDirection.y === 1 && st.dir.y === -1) ||
+      (nextDirection.y === -1 && st.dir.y === 1)
+    ) {
+      return
+    }
+
+    st.nextDir = nextDirection
+  }, [startGame])
+
   useEffect(() => {
     stateRef.current.snake = [{ x: 10, y: 10 }]
     stateRef.current.food = { x: 14, y: 10 }
@@ -170,13 +189,13 @@ function SnakeGame() {
 
       switch (e.key) {
         case 'ArrowUp': case 'w': case 'W':
-          if (st.dir.y !== 1) st.nextDir = { x: 0, y: -1 }; break
+          setDirection({ x: 0, y: -1 }); break
         case 'ArrowDown': case 's': case 'S':
-          if (st.dir.y !== -1) st.nextDir = { x: 0, y: 1 }; break
+          setDirection({ x: 0, y: 1 }); break
         case 'ArrowLeft': case 'a': case 'A':
-          if (st.dir.x !== 1) st.nextDir = { x: -1, y: 0 }; break
+          setDirection({ x: -1, y: 0 }); break
         case 'ArrowRight': case 'd': case 'D':
-          if (st.dir.x !== -1) st.nextDir = { x: 1, y: 0 }; break
+          setDirection({ x: 1, y: 0 }); break
       }
     }
 
@@ -186,16 +205,16 @@ function SnakeGame() {
       window.removeEventListener('keydown', handleKey)
       if (loop) clearInterval(loop)
     }
-  }, [draw, startGame])
+  }, [draw, setDirection, startGame])
 
 return (
-    <div className="hidden md:flex flex-col items-center gap-4 min-h-100 justify-center">
+    <div className="flex flex-col items-center gap-4 min-h-100 justify-center">
       <div className="rounded-xl overflow-hidden border border-base-300 bg-base-100 shadow-lg">
         <canvas
           ref={canvasRef}
           width={320}
           height={320}
-          className="block cursor-pointer"
+          className="block h-auto w-[min(320px,85vw)] cursor-pointer touch-none"
           onClick={() => {
             if (stateRef.current.status === 'idle' || stateRef.current.status === 'over') startGame()
           }}
@@ -211,6 +230,46 @@ return (
         </button>
       )}
 
+      <div className="grid grid-cols-3 gap-2 sm:hidden">
+        <div></div>
+        <button
+          type="button"
+          className="btn btn-outline btn-primary btn-sm rounded-xl"
+          onClick={() => setDirection({ x: 0, y: -1 })}
+          aria-label="Moure amunt"
+        >
+          ↑
+        </button>
+        <div></div>
+        <button
+          type="button"
+          className="btn btn-outline btn-primary btn-sm rounded-xl"
+          onClick={() => setDirection({ x: -1, y: 0 })}
+          aria-label="Moure a l'esquerra"
+        >
+          ←
+        </button>
+        <div></div>
+        <button
+          type="button"
+          className="btn btn-outline btn-primary btn-sm rounded-xl"
+          onClick={() => setDirection({ x: 1, y: 0 })}
+          aria-label="Moure a la dreta"
+        >
+          →
+        </button>
+        <div></div>
+        <button
+          type="button"
+          className="btn btn-outline btn-primary btn-sm rounded-xl"
+          onClick={() => setDirection({ x: 0, y: 1 })}
+          aria-label="Moure avall"
+        >
+          ↓
+        </button>
+        <div></div>
+      </div>
+
       <div className="flex gap-8 text-base min-h-12 items-center rounded-xl border border-base-300 bg-base-100 px-6 py-3 shadow-sm">
         <div className="flex items-center gap-2">
           <RiKeyFill className="text-primary" />
@@ -225,19 +284,20 @@ return (
       </div>
 
       <div className="flex items-center gap-4 rounded-xl border border-base-300 bg-base-100 px-5 py-2 text-sm text-base-content/50 shadow-sm">
-        <span className="flex items-center gap-1">
+        <span className="hidden sm:flex items-center gap-1">
           <kbd className="kbd kbd-sm">W</kbd>
           <kbd className="kbd kbd-sm">A</kbd>
           <kbd className="kbd kbd-sm">S</kbd>
           <kbd className="kbd kbd-sm">D</kbd>
         </span>
-        <span>o</span>
+        <span className="hidden sm:inline">o</span>
         <span className="flex items-center gap-1">
           <kbd className="kbd kbd-sm">↑</kbd>
           <kbd className="kbd kbd-sm">←</kbd>
           <kbd className="kbd kbd-sm">↓</kbd>
           <kbd className="kbd kbd-sm">→</kbd>
         </span>
+        <span className="sm:hidden">o toca la cruceta</span>
       </div>
 
       <div className="flex items-center gap-4 min-h-12 justify-center">
@@ -262,13 +322,6 @@ return (
 }
 
 function Error503() {
-  const [isKeyboardDevice] = useState(() => {
-    const ua = navigator.userAgent
-    const hasTouchScreen = navigator.maxTouchPoints > 0
-    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)
-    return !isMobileUA && !hasTouchScreen
-  })
-
   return (
     <div className="min-h-screen bg-base-200 flex items-center justify-center p-4">
       <div className="text-center max-w-3xl w-full">
@@ -282,7 +335,7 @@ function Error503() {
         </div>
 
         <div className="flex justify-center mb-8">
-          {isKeyboardDevice && <SnakeGame />}
+          <SnakeGame />
         </div>
 
       </div>
