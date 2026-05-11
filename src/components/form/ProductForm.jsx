@@ -255,19 +255,19 @@ function ProductForm({ initialData, submitText, title, subtitle, backLink }) {
             <label className="label text-base-content" htmlFor='price'>
               <span>Preu amb IVA (€) *</span>
             </label>
-            <input type="number" name="price" id='price' autoComplete="off" value={form.price} onChange={handleChange} placeholder="0.00" className="input w-full" required step="0.01"/>
+            <input type="number" name="price" id='price' autoComplete="off" value={form.price} onChange={handleChange} placeholder="0.00" className="input w-full" required step="0.01" min="0"/>
           </div>
 
           {/* Stock */}
           <div className="w-full">
             <label className="label text-base-content" htmlFor='stock'>Estoc *</label>
-            <input type="number" name="stock" id='stock' autoComplete="off" value={form.stock} onChange={handleChange} placeholder="0" className="input w-full" required/>
+            <input type="number" name="stock" id='stock' autoComplete="off" value={form.stock} onChange={handleChange} placeholder="0" className="input w-full" required min="0"/>
           </div>
 
           {/* Descuento */}
           <div className="w-full">
             <label className="label text-base-content" htmlFor='discount'>Descompte (%):</label>
-            <input type="number" name="discount" id='discount' autoComplete="off" value={form.discount} onChange={handleChange} placeholder="0" className="input w-full"/>
+            <input type="number" name="discount" id='discount' autoComplete="off" value={form.discount} onChange={handleChange} placeholder="0" className="input w-full" min="0"/>
             <div className="mt-2 text-sm text-base-content/60">
               <p>Preu final: {formatPrice(discountedGrossPrice)}</p>
             </div>
@@ -343,7 +343,7 @@ function ProductForm({ initialData, submitText, title, subtitle, backLink }) {
           {/* Precio llaves */}
           <div className="w-full">
             <label className="label text-base-content" htmlFor='price_keys'>Preu de claus (€)</label>
-            <input type="number" name="price_keys" id='price_keys' autoComplete="off" value={form.price_keys} onChange={handleChange} placeholder="0" className="input w-full" step="0.01"/>
+            <input type="number" name="price_keys" id='price_keys' autoComplete="off" value={form.price_keys} onChange={handleChange} placeholder="0" className="input w-full" step="0.01" min="0"/>
           </div>
         </div>
 

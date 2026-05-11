@@ -54,12 +54,12 @@ function ProductCard({ product, onView }) {
         {isStockBreak && (
           <div
             className="product-card__stock-break"
-            aria-label="Este producto esta en rotura de stock"
-            title="Este producto esta en rotura de stock"
+            aria-label="Aquest producte està en ruptura d'estoc"
+            title="Aquest producte està en ruptura d'estoc"
           >
             <span className="product-card__stock-break-icon" aria-hidden="true">R</span>
             <span className="product-card__stock-break-tooltip" role="tooltip">
-              Este producto esta en rotura de stock
+              Aquest producte està en ruptura d'estoc
             </span>
           </div>
         )}

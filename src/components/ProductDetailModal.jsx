@@ -495,7 +495,7 @@ function ProductDetailModal({
 
               {isStockBreak && (
                 <p className="product-pack-show__stock-break" role="status">
-                  Este producto esta en rotura de stock
+                  Aquest producte està en ruptura d'estoc
                 </p>
               )}
 
@@ -528,12 +528,12 @@ function ProductDetailModal({
                           {p.is_stock_break && (
                             <span
                               className="product-pack-show__pack-product-stock-break-wrap tooltip tooltip-top"
-                              data-tip="Este producto esta en rotura de stock"
+                              data-tip="Aquest producte està en ruptura d'estoc"
                               tabIndex={0}
                             >
                               <span
                                 className="product-pack-show__pack-product-stock-break"
-                                aria-label="Este producto esta en rotura de stock"
+                                aria-label="Aquest producte està en ruptura d'estoc"
                               >
                                 R
                               </span>
