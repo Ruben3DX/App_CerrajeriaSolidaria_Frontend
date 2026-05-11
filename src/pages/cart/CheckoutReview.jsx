@@ -116,6 +116,7 @@ function CheckoutReviewProduct({ product }) {
           )}
         </div>
         <p className="text-base-400">{quantity} unitats x {formatPrice(currentPrice)}</p>
+        <p className="text-base-400">Sense IVA inclòs</p>
         {hasInstallation && (
           <p className="text-primary font-semibold">Amb instal·lació</p>
         )}
