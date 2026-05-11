@@ -173,25 +173,25 @@ function Shop() {
 
                 <div className="hero-orbit__items">
                   <div className="hero-orbit__item hero-orbit__item--unlock">
-                    <div className="hero-orbit__card tooltip" data-tip="Eines professionals" tabIndex={0} aria-label="Eines professionals">
+                    <div className="hero-orbit__card" tabIndex={0} aria-label="Eines professionals">
                       <FiTool />
                     </div>
                   </div>
 
                   <div className="hero-orbit__item hero-orbit__item--lock">
-                    <div className="hero-orbit__card tooltip" data-tip="Panys i seguretat" tabIndex={0} aria-label="Panys i seguretat">
+                    <div className="hero-orbit__card" tabIndex={0} aria-label="Panys i seguretat">
                       <FiLock />
                     </div>
                   </div>
 
                   <div className="hero-orbit__item hero-orbit__item--settings">
-                    <div className="hero-orbit__card tooltip" data-tip="Solucions a mida" tabIndex={0} aria-label="Solucions a mida">
+                    <div className="hero-orbit__card" tabIndex={0} aria-label="Solucions a mida">
                       <FiSettings />
                     </div>
                   </div>
 
                   <div className="hero-orbit__item hero-orbit__item--shield">
-                    <div className="hero-orbit__card tooltip" data-tip="Garantia de qualitat" tabIndex={0} aria-label="Garantia de qualitat">
+                    <div className="hero-orbit__card" tabIndex={0} aria-label="Garantia de qualitat">
                       <FiShield />
                     </div>
                   </div>

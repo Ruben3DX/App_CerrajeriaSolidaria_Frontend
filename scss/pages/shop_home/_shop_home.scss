@@ -160,6 +160,7 @@
     top: 50%;
     left: 50%;
     z-index: 3;
+    overflow: hidden;
     display: grid;
     place-items: center;
     width: clamp(7rem, 15vw, 11rem);
@@ -167,12 +168,23 @@
     border-radius: 50%;
     box-shadow: 0 1.25rem 2.5rem rgb(10 13 16 / 0.16);
     transform: translate(-50%, -50%);
+
+    &::before {
+      position: absolute;
+      inset: -150%;
+      border-radius: 50%;
+      background: linear-gradient(110deg, transparent 0 35%, rgb(255 255 255 / 0.3) 55%, transparent 70% 100%);
+      content: "";
+      transform: translateX(-50%);
+      animation: shop-orb-sheen 6s ease-in-out infinite;
+    }
   }
 
   &__center-icon {
     width: 65%;
     height: 65%;
     object-fit: contain;
+    animation: shop-heartbeat 2.4s ease-in-out infinite;
   }
 
   &__items {
@@ -230,7 +242,6 @@
     color: var(--color-primary);
     box-shadow: 0 0.7rem 1.5rem rgb(10 13 16 / 0.12);
     animation: shop-orbit-counter-spin 28s linear infinite;
-    cursor: help;
 
     svg {
       width: 42%;
@@ -495,6 +506,39 @@
   }
 }
 
+@keyframes shop-orb-sheen {
+  0%,
+  40% {
+    transform: translateX(-50%);
+  }
+
+  70%,
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+@keyframes shop-heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  5% {
+    transform: scale(1.05);
+  }
+  10% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.05);
+  }
+  20% {
+    transform: scale(1);
+  }
+  80% {
+    transform: scale(1);
+  }
+}
+
 @keyframes shop-phrase-rotate {
   0%,
   16% {
@@ -596,6 +640,8 @@
   .hero-orbit__outer-ring,
   .hero-orbit__items,
   .hero-orbit__card,
+  .hero-orbit__center::before,
+  .hero-orbit__center-icon,
   .promo-banner::before,
   .shop-card-reveal {
     animation: none;
