@@ -116,7 +116,6 @@ function CheckoutReviewProduct({ product }) {
           )}
         </div>
         <p className="text-base-400">{quantity} unitats x {formatPrice(currentPrice)}</p>
-        <p className="text-base-400">Sense IVA inclòs</p>
         {hasInstallation && (
           <p className="text-primary font-semibold">Amb instal·lació</p>
         )}
@@ -125,7 +124,10 @@ function CheckoutReviewProduct({ product }) {
         )}
       </div>
 
-      <strong className="checkout-review-product__total">{formatPrice(lineTotal + keysLineTotal)}</strong>
+      <div className="text-right">
+        <strong className="checkout-review-product__total">{formatPrice(lineTotal + keysLineTotal)}</strong>
+        <p className="text-base-400 text-sm">Sense IVA inclòs</p>
+      </div>
 
       {isPack && isExpanded && (
         <div id={packProductsId} className="checkout-review-product__pack-products">
