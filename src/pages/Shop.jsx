@@ -338,11 +338,43 @@ function Shop() {
       />
 
       {/* Banner naranja de contacto */}
-      <div className='contact-banner bg-primary'>
-        <h3 id="contact-banner-title" className='contact-banner__title text-base-100'>Contacta amb nosaltres ara</h3>
-        <p className='contact-banner__text text-base-100'>Contacta amb nosaltres ara, som especialistes en serralleria i et podem ajudar.</p>
+      <div className="contact-banner bg-primary" aria-labelledby="contact-banner-title">
+        <div className="contact-banner__shine" aria-hidden="true" />
 
-        <button onClick={() => navigate("/custom-solutions")} className='btn btn-secondary contact-banner__button' aria-label="Anar al formulari de solucions personalitzades">Solucions Personalitzades</button>
+        <div className="contact-banner__content">
+          <h3 id="contact-banner-title" className="contact-banner__title text-base-100">
+            Necessites ajuda amb el teu projecte?
+          </h3>
+          <p className="contact-banner__text text-base-100">
+            Els nostres experts en serralleria estan a punt per ajudar-te. Contacta'ns i t'assessorarem sense compromís.
+          </p>
+
+          <div className="contact-banner__trust">
+            <div className="contact-banner__stat">
+              <span className="contact-banner__stat-num">24h</span>
+              <span className="contact-banner__stat-label">resposta ràpida</span>
+            </div>
+            <div className="contact-banner__stat-divider" aria-hidden="true" />
+            <div className="contact-banner__stat">
+              <span className="contact-banner__stat-num">100%</span>
+              <span className="contact-banner__stat-label">assessorament personalitzat</span>
+            </div>
+            <div className="contact-banner__stat-divider" aria-hidden="true" />
+            <div className="contact-banner__stat">
+              <span className="contact-banner__stat-num">+10</span>
+              <span className="contact-banner__stat-label">anys d'experiència</span>
+            </div>
+          </div>
+
+          <button
+            onClick={() => navigate("/custom-solutions")}
+            className="btn btn-secondary contact-banner__button mt-4"
+            aria-label="Anar al formulari de solucions personalitzades"
+          >
+            <span>Solucions Personalitzades</span>
+            <HiArrowRight className="shop-icon" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
     </div>
