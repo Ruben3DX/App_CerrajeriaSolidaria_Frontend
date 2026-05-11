@@ -107,12 +107,12 @@ function SnakeGame() {
     stateRef.current.food = p
   }, [])
 
-  const startGame = useCallback((initialDirection = { x: 1, y: 0 }) => {
+  const startGame = useCallback(() => {
     const s = stateRef.current
     if (s.loop) clearInterval(s.loop)
     s.snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }]
-    s.dir = initialDirection
-    s.nextDir = initialDirection
+    s.dir = { x: 1, y: 0 }
+    s.nextDir = { x: 1, y: 0 }
     s.score = 0
     s.status = 'playing'
     setScore(0)
@@ -152,25 +152,6 @@ function SnakeGame() {
     }, 120)
   }, [draw, placeFood])
 
-  const setDirection = useCallback((nextDirection) => {
-    const st = stateRef.current
-    if (st.status === 'idle' || st.status === 'over') {
-      startGame(nextDirection)
-      return
-    }
-
-    if (
-      (nextDirection.x === 1 && st.dir.x === -1) ||
-      (nextDirection.x === -1 && st.dir.x === 1) ||
-      (nextDirection.y === 1 && st.dir.y === -1) ||
-      (nextDirection.y === -1 && st.dir.y === 1)
-    ) {
-      return
-    }
-
-    st.nextDir = nextDirection
-  }, [startGame])
-
   useEffect(() => {
     stateRef.current.snake = [{ x: 10, y: 10 }]
     stateRef.current.food = { x: 14, y: 10 }
@@ -189,23 +170,22 @@ function SnakeGame() {
 
       switch (e.key) {
         case 'ArrowUp': case 'w': case 'W':
-          setDirection({ x: 0, y: -1 }); break
+          if (st.dir.y !== 1) st.nextDir = { x: 0, y: -1 }; break
         case 'ArrowDown': case 's': case 'S':
-          setDirection({ x: 0, y: 1 }); break
+          if (st.dir.y !== -1) st.nextDir = { x: 0, y: 1 }; break
         case 'ArrowLeft': case 'a': case 'A':
-          setDirection({ x: -1, y: 0 }); break
+          if (st.dir.x !== 1) st.nextDir = { x: -1, y: 0 }; break
         case 'ArrowRight': case 'd': case 'D':
-          setDirection({ x: 1, y: 0 }); break
+          if (st.dir.x !== -1) st.nextDir = { x: 1, y: 0 }; break
       }
     }
 
-    const loop = stateRef.current.loop
     window.addEventListener('keydown', handleKey)
     return () => {
       window.removeEventListener('keydown', handleKey)
-      if (loop) clearInterval(loop)
+      if (stateRef.current.loop) clearInterval(stateRef.current.loop)
     }
-  }, [draw, setDirection, startGame])
+  }, [draw, startGame])
 
   return (
     <div className="flex flex-col items-center gap-4 min-h-100 justify-center">
@@ -221,52 +201,53 @@ function SnakeGame() {
         />
       </div>
 
-      {status === 'idle' && (
-        <button
-          onClick={startGame}
-          className="btn btn-primary btn-lg gap-2 rounded-xl"
-        >
-          <span className="text-lg">Començar a jugar</span>
-        </button>
-      )}
+      
 
       <div className="grid grid-cols-3 gap-2 sm:hidden">
         <div></div>
         <button
           type="button"
           className="btn btn-outline btn-primary btn-sm rounded-xl"
-          onClick={() => setDirection({ x: 0, y: -1 })}
+          onClick={() => {
+            const st = stateRef.current
+            if (st.status === 'idle' || st.status === 'over') { startGame(); return }
+            if (st.dir.y !== 1) st.nextDir = { x: 0, y: -1 }
+          }}
           aria-label="Moure amunt"
-        >
-          ↑
-        </button>
+        >↑</button>
         <div></div>
         <button
           type="button"
           className="btn btn-outline btn-primary btn-sm rounded-xl"
-          onClick={() => setDirection({ x: -1, y: 0 })}
+          onClick={() => {
+            const st = stateRef.current
+            if (st.status === 'idle' || st.status === 'over') { startGame(); return }
+            if (st.dir.x !== 1) st.nextDir = { x: -1, y: 0 }
+          }}
           aria-label="Moure a l'esquerra"
-        >
-          ←
-        </button>
+        >←</button>
         <div></div>
         <button
           type="button"
           className="btn btn-outline btn-primary btn-sm rounded-xl"
-          onClick={() => setDirection({ x: 1, y: 0 })}
+          onClick={() => {
+            const st = stateRef.current
+            if (st.status === 'idle' || st.status === 'over') { startGame(); return }
+            if (st.dir.x !== -1) st.nextDir = { x: 1, y: 0 }
+          }}
           aria-label="Moure a la dreta"
-        >
-          →
-        </button>
+        >→</button>
         <div></div>
         <button
           type="button"
           className="btn btn-outline btn-primary btn-sm rounded-xl"
-          onClick={() => setDirection({ x: 0, y: 1 })}
+          onClick={() => {
+            const st = stateRef.current
+            if (st.status === 'idle' || st.status === 'over') { startGame(); return }
+            if (st.dir.y !== -1) st.nextDir = { x: 0, y: 1 }
+          }}
           aria-label="Moure avall"
-        >
-          ↓
-        </button>
+        >↓</button>
         <div></div>
       </div>
 
@@ -301,6 +282,14 @@ function SnakeGame() {
       </div>
 
       <div className="flex items-center gap-4 min-h-12 justify-center">
+        {status === 'idle' && (
+          <button
+            onClick={startGame}
+            className="btn btn-primary btn-md gap-2 rounded-xl"
+          >
+            <span className="text-lg">Començar a jugar</span>
+          </button>
+        )}
         {status === 'over' && (
           <button
             onClick={startGame}
