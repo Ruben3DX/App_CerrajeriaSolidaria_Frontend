@@ -167,7 +167,8 @@ function Shop() {
                 <div className="hero-orbit__inner-ring" aria-hidden="true"></div>
 
                 <div className="hero-orbit__center bg-primary text-base-100" aria-hidden="true">
-                  <FiKey className="hero-orbit__center-icon" />
+                  {/* <FiKey className="hero-orbit__center-icon" /> */}
+                  <img src="/key_logo.png" alt="" className="hero-orbit__center-icon" />
                 </div>
 
                 <div className="hero-orbit__items">

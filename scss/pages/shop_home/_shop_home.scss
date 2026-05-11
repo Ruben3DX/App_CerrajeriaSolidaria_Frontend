@@ -170,8 +170,9 @@
   }
 
   &__center-icon {
-    width: 46%;
-    height: 46%;
+    width: 65%;
+    height: 65%;
+    object-fit: contain;
   }
 
   &__items {
