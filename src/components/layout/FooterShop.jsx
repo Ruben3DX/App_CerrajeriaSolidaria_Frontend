@@ -89,10 +89,13 @@ export default function FooterShop() {
             <div className="footer-shop__payments" aria-label="Mètodes de pagament disponibles">
               <h3>Pagament segur</h3>
               <p>Acceptem pagament amb targeta.</p>
-              <div className="payment-method__logos footer-shop__payments-logos" aria-label="Visa, Mastercard i American Express">
+              {/* <div className="payment-method__logos footer-shop__payments-logos" aria-label="Visa, Mastercard i American Express">
                 <span>VISA</span>
                 <span>MC</span>
                 <span>AMEX</span>
+              </div> */}
+              <div className="payment-method__logos footer-shop__payments-logos" aria-label="Visa, Mastercard i American Express">
+                <img src="/payment_methods.png" alt="Visa, Mastercard, American Express" loading="lazy" />
               </div>
             </div>
           </div>
